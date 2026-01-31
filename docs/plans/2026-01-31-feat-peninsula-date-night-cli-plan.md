@@ -16,7 +16,7 @@ A Python CLI tool that helps discover date night experiences (cooking classes, l
 - **User's home base:** Los Altos (zip code 94024)
 - Storing venues in SQLite with price, type, location metadata
 - Filtering by price range, distance (from zip code 94024), activity type
-- "Surprise me" random suggestion mode
+- "I'm feeling lucky" random suggestion mode
 - Saving favorites and tracking visit history with ratings
 - Calendar integration via iCal export
 
@@ -50,7 +50,7 @@ Finding unique, local date night activities requires manually browsing multiple 
 - Saves time discovering new experiences vs. defaulting to familiar spots
 - Surfaces hidden gems from local blogs that might be missed
 - Tracks what you've tried and loved (no repeats unless intentional)
-- Quick decision-making with "surprise me" random mode
+- Quick decision-making with "lucky me" random mode
 
 ## Proposed Solution
 
@@ -66,7 +66,7 @@ Finding unique, local date night activities requires manually browsing multiple 
 ┌──────────────────────────────────────┐
 │         CLI Layer (argparse)         │
 │  Commands: search, refresh,          │
-│  favorites, history, surprise        │
+│  favorites, history, lucky        │
 └──────────┬───────────────────────────┘
            │
            ▼
@@ -98,7 +98,7 @@ Finding unique, local date night activities requires manually browsing multiple 
 
 1. **CLI Interface** (`src/cli.py`)
    - argparse command structure (following accessiq pattern)
-   - Commands: search, surprise, refresh, favorites, history, config
+   - Commands: search, lucky, refresh, favorites, history, config
    - Table-formatted output with optional --json flag
 
 2. **Data Manager** (`src/database/date_manager.py`)
@@ -242,8 +242,8 @@ ID  Name                    Type     Price  Distance  Rating  City
 2   The Lexington House    dining   $$     5.1 mi    4.3★    Los Altos
 3   Scratch Restaurant     dining   $$     7.8 mi    4.7★    Mountain View
 
-# Random "surprise me" mode
-$ datenight surprise --type activity
+# Random "lucky me" mode
+$ datenight lucky --type activity
 > 🎲 Surprise! Try this tonight:
 >
 > The Dish Trail at Stanford
@@ -833,7 +833,7 @@ python src/cli.py history list
   - Include venue details in event description
   - Allow custom date/time
 - [ ] Add CLI commands:
-  - `datenight surprise [--type] [--price]`
+  - `datenight lucky [--type] [--price]`
   - `datenight calendar export VENUE_ID --date DATE --time TIME`
 - [ ] Write tests
 
@@ -844,7 +844,7 @@ python src/cli.py history list
 
 **Verification:**
 ```bash
-python src/cli.py surprise --type activity
+python src/cli.py lucky --type activity
 python src/cli.py calendar export 1 --date 2026-02-14 --time 19:00
 # Verify .ics file can be imported to Calendar.app
 ```
@@ -1143,7 +1143,7 @@ date-night-cli/
 ### v1.2 - Intelligent Recommendations
 - Weighted random mode (prefer highly rated venues)
 - "More like this" suggestions based on visit history
-- Exclude poorly rated venues from surprise mode
+- Exclude poorly rated venues from lucky mode
 - "It's been a while" reminders for favorite venues
 
 ### v2.0 - Expanded Coverage
@@ -1242,7 +1242,7 @@ ID  Name                    Type     Price  Distance  Rating  City
 ... (showing 10 of 23 results)
 
 # 4. Random Surprise
-$ python src/cli.py surprise --type activity
+$ python src/cli.py lucky --type activity
 > 🎲 Surprise! Try this tonight:
 >
 > The Dish Trail at Stanford
